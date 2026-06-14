@@ -8,7 +8,7 @@ from config import settings
 
 
 engine = create_engine(settings.DATABASE_URL)
-SessionLocal = scoped_session(sessionmaker(autocommit=False, bind=engine))
+SessionLocal = scoped_session(sessionmaker(autocommit=False, expire_on_commit=False, bind=engine))
 
 def init_db():
     Base.metadata.create_all(engine)
@@ -24,6 +24,7 @@ def session_scope():
         session.rollback()
         raise
     finally:
+        session.expunge_all()
         session.close()
 
 

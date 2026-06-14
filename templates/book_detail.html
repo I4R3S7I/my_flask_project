@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }} — {{ book.author }}{% endblock %}
+
+{% block h1 %}📖 Описание книги{% endblock %}
+
+{% block content %}
+<div class="container my-4" style="grid-column: 1 / -1;">
+    <div class="row bg-white p-4 rounded shadow-sm border">
+        
+        <!-- Левая колонка: Обложка -->
+        <div class="col-md-4 text-center mb-3">
+            <img src="{{ book.cover }}" alt="Обложка книги: {{ book.title }}" class="img-fluid rounded border shadow-sm" style="max-height: 450px; object-fit: cover;">
+        </div>
+        
+        <!-- Правая колонка: Все характеристики книги -->
+        <div class="col-md-8">
+            <h2 class="fw-bold mb-2">{{ book.title }}</h2>
+            <h4 class="text-muted italic mb-4">{{ book.author }}</h4>
+            
+            <hr>
+            
+            <div class="mb-3 fs-5">
+                <span class="badge bg-primary text-wrap mb-2">⭐ Рейтинг: {{ book.rating or '0.0' }} / 5</span>
+                <div class="text-success fw-bold fs-3 my-2">{{ book.price }} ₽</div>
+            </div>
+
+            <table class="table table-striped my-4">
+                <tbody>
+                    <tr>
+                        <th scope="row" style="width: 30%;">Жанр</th>
+                        <td>
+                            {% if book.genre %}
+                                <a href="{{ url_for('main.by_genre', genre_name=book.genre) }}" class="text-decoration-none">{{ book.genre }}</a>
+                            {% else %}
+                                Не указан
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Год издания</th>
+                        <td>{{ book.year or '—' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5 class="fw-bold mt-4">Аннотация / Описание:</h5>
+            <p class="text-secondary lead" style="white-space: pre-line; font-size: 16px;">
+                {{ book.description or 'Описание для этой книги временно отсутствует.' }}
+            </p>
+            
+            <!-- Кнопка Назад -->
+            <div class="mt-4">
+                <a href="{{ url_for('main.home') }}" class="btn btn-secondary">
+                    ↩️ Вернуться на главную
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

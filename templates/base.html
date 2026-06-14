@@ -1,24 +1,315 @@
 <!doctype html>
-<html lang="en">
-  <head>
+<html lang="ru">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
         {% block title %} Flask App {% endblock %}
     </title>
+    <style>
+        /* Фиксируем высоту обложек, чтобы карточки были одинакового размера */
+        .book-cover {
+            height: 320px;
+            object-fit: cover;
+        }
+        /* Небольшой эффект при наведении на карточку */
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.2s ease-in-out;
+            border-color: #ffc107 !important; /* Меняем цвет рамки на золотой при наведении */
+        }
+    </style>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  </head>
-  <body class="bg-light">
-    <div class="container d-flex justify-content-center align-items-center h-100">
-        <div class="card p-4 w-50 mw-30">
-            {% block content %} {% endblock %}
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}<div class="alert alert-{{category}}">{{ message }}</div>{% endfor %}
-                {% endif %}
-            {% endwith %}
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light py-5">
+<!-- Главный контейнер на всю высоту экрана без горизонтального скролла-->
+    <div class="container-fluid vh-100 overflow-hidden p-0">
+        <div class="row g-0 h-100">
+            <aside class="col-12 col-md-3 col-xl-2 bg-dark text-white p-3 d-flex flex-column">
+        
+                <a href="{{ url_for('main.home') }}" class="text-white text-decoration-none h4 d-block mb-4">Магазин Книг</a>
+    
+                <!-- Вертикальная группа кнопкок-каталога -->
+                <div class="d-grid gap-2">
+
+                    <!-- 1. Художественная литература -->
+                    <div class="btn-group dropend">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle text-start" data-bs-toggle="dropdown" aria-expanded="false">
+                            1. Художественная литература
+                        </button>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item {% if selected_genre == 'Художественная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Художественная литература') }}">1.Художественная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Зарубежная современная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Зарубежная современная литература') }}">Зарубежная современная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Зарубежная классическая литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Зарубежная классическая литература') }}">Зарубежная классическая литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Русская современная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Русская современная литература') }}">Русская современная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Русская классическая литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Русская классическая литература') }}">Русская классическая литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Фантастика, фэнтези' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Фантастика, фэнтези') }}">Фантастика, фентези</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Детектив' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Детектив') }}">Детектив</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Любовный роман' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Любовный роман') }}">Любовный роман</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Белорусская литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Белорусская литература') }}">Белорусская литература</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. Нехудожественная литература -->
+                    <div class="btn-group dropend">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle text-start" data-bs-toggle="dropdown" aria-expanded="false">
+                            2. Нехудожественная литература
+                        </button>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item {% if selected_genre == 'Нехудожественная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Нехудожественная литература') }}">2.Нехудожественная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Научная и специальная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Научная и специальная литература') }}">Научная и специальная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Научно-популярная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Научно-популярная литература') }}">Научно-популярная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Домашний мир, кулинария' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Домашний мир, кулинария') }}">Домашний мир, кулинария</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Путеводители, карты, ПДД' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Путеводители, карты, ПДД') }}">Путеводители, карты, ПДД</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Иностранные языки' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Иностранные языки') }}">Иностранные языки</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Творчество, саморазвитие' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Творчество, саморазвитие') }}">Творчество, саморазвитие</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'ИТ-литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='ИТ-литература') }}">ИТ-литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Красота, спорт, питание' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Красота, спорт, питание') }}">Красота, спорт, питание</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. Детская литература -->
+                    <div class="btn-group dropend">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle text-start" data-bs-toggle="dropdown" aria-expanded="false">
+                            3. Детская литература
+                        </button>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item {% if selected_genre == 'Детская литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Детская литература') }}">3.Детская литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == genre %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Художественная литература') }}">Художественная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Развивающая литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Развивающая литература') }}">Развивающая литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Досуг, творчество' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Досуг, творчество') }}">Досуг, творчество</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Энциклопедии' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Энциклопедии') }}">Энциклопедии</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Интерактивные, игровые книги' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Интерактивные, игровые книги') }}">Интерактивные, игровые книги</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Книги для родителей' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Книги для родителей') }}">Книги для родителей</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 4. Бизнес-литература -->
+                    <div class="btn-group dropend">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle text-start" data-bs-toggle="dropdown" aria-expanded="false">
+                            4. Бизнес-литература
+                        </button>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item {% if selected_genre == 'Бизнес литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Бизнес литература') }}">4.Бизнес литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Саморазвитие, карьера' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Саморазвитие, карьера') }}">Саморазвитие, карьера</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Менеджмент, управление' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Менеджмент, управление') }}">Менеджмент, управление</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Маркетинг, реклама' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Маркетинг, реклама') }}">Маркетинг, реклама</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Истории успеха' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Истории успеха') }}">Истории успеха</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Предпринимательство' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Предпринимательство') }}">Предпринимательство</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 5. Учебная литература -->
+                    <div class="btn-group dropend">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle text-start" data-bs-toggle="dropdown" aria-expanded="false">
+                            5. Учебная литература
+                        </button>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item {% if selected_genre == 'Учебная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Учебная литература') }}">5.Учебная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Подготовка к экзаменам и ЦТ' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Подготовка к экзаменам и ЦТ') }}">Подготовка к экзаменам и ЦТ</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Рабочие тетради для школьников' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Рабочие тетради для школьников') }}">Рабочие тетради для школьников</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 6. Книги на иностранном языке -->
+                    <div class="btn-group dropend">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle text-start" data-bs-toggle="dropdown" aria-expanded="false">
+                            6. Книги на иностранном языке
+                        </button>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item {% if selected_genre == 'Книги на иностранном языке' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Книги на иностранном языке') }}">6.Книги на иностранном языке</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Английский' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Английский') }}">Английский</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Французский' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Французский') }}">Французский</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Немецкий' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Немецкий') }}">Немецкий</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 7. Комиксы, манга, артбуки (без подкатегорий, обычная ссылка-кнопка) -->
+                    <a href="{{ url_for('main.by_genre', genre_name='Комиксы, манга, артбуки') }}" class="btn btn-outline-primary text-start {% if selected_genre == 'Комиксы, манга, артбуки' %}active{% endif %}">
+                        7. Комиксы, манга, артбуки
+                    </a>
+
+                </div>
+            </aside>
+    
+
+            <!-- ПРАВАЯ ЧАСТЬ (Шапка + Контент) -->
+            <!-- Занимает всю оставшуюся ширину сетки (например, col-md-9 — это 75%) -->
+            <div class="col-12 col-md-9 col-xl-10 d-flex flex-column h-100 overflow-hidden">
+
+                <!-- ХЕДЕР -->
+                <header class="bg-light py-3 mb-3 ms-3 me-3 border-bottom">
+                    <div class="d-flex align-items-center">
+                        <form action="{{ url_for('main.home') }}" method="GET" class="w-100 me-3">
+                            <input class="form-control me-2" type="text" name="search" placeholder="Поиск:" aria-label="Поиск:" value="{{ search_query or '' }}">
+                            <!-- Если поиск активен, показываем кнопку сброса -->
+                            {% if search_query %}
+                                <a href="{{ url_for('main.home') }}" class="btn btn-outline-secondary btn-lg d-flex align-items-center justify-content-center px-3" title="Сбросить поиск">✖</a>
+                            {% endif %}
+                        </form>
+                        {% if current_user.is_authenticated %}
+                        <div class="flex-shrink-0">
+                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none">Заказы:</a></button>
+                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none">Корзина:</a></button>
+                            <button class="btn btn-outline-secondary btn-sm"><a href="{{ url_for('main.logout') }}" class="text-decoration-none">Выход:</a></button>
+                        </div>
+                        {% else %}
+                        <div class="flex-shrink-0">
+                            <button class="btn btn-outline-secondary btn-sm"><a href="{{ url_for('main.login') }}" class="text-decoration-none">Вход:</a></button>
+                            <button class="btn btn-outline-secondary btn-sm"><a href="{{ url_for('main.register') }}" class="text-decoration-none">Регистрация:</a></button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </header>
+
+                <!-- ОСНОВНОЙ КОНТЕНТ (С независимым скроллом) -->
+                <main class="p-4 flex-grow-1 overflow-auto bg-light-subtle">
+                    {% block content %}
+                    <!--Блок 1: Топ-3 книги-->
+                    <div class="container my-5">
+                        <h2 class="text-center mb-4 fw-bold text-dark">{% block h2 %} 🏆 Топ-3 книги недели {% endblock %}</h2>
+
+                        <!-- flex-row выстраивает в ряд, g-4 делает отступы между карточками -->
+                        <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+
+                            {% for book in top_books %}
+                            <div class="col">
+                                <!-- card создаёт границы, shadow-sm добавляет лёгкую тень, h-100 выравнивает по высоте -->
+                                <div class="card h-100 shadow-sm border border-2 card-hover position-relative">
+
+                                    <!-- Метка с номером места -->
+                                    <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-warning text-dark fs-6 fw-bold shadow-sm" style="z-index: 10;">
+                                        #{{ loop.index }}
+                                    </span>
+
+                                    <!-- Обложка книги -->
+                                    <img src="{{ book.cover }}" class="card-img-top book-cover" alt="Обложка книги: {{ book.title }}">
+                                                        
+                                    <!-- Тело карточки с текстом -->
+                                    <div class="card-body d-flex flex-column text-center">
+                                        <h5 class="card-title fw-bold text-truncate mb-1" title="{{ book.title }}">
+                                            {{ book.title }}
+                                        </h5>
+                                        <p class="card-text text-muted small mb-3">
+                                            {{ book.author }}
+                                        </p>
+
+                                        <!-- Рейтинг прижимаем к самому низу карточки -->
+                                        <div class="mt-auto">
+                                            <span class="badge bg-dark fs-6">
+                                                ⭐ {{ book.rating }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                                        
+                    <!--Блок 2: Разделы каталога-->
+                    <div class="container my-5 pt-4 border-top">
+                        <h3 class="text-center mb-4 fw-bold text-dark">📚 Разделы каталога</h3>
+
+                            <!-- row-cols-2 на мобильных (по 2 в ряд), row-cols-lg-4 на ПК (все 4 в один ряд) -->
+                            <div class="row row-cols-2 row-cols-lg-4 g-4 justify-content-center">
+                                <!-- Категория 1 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-book fs-1 text-primary mb-3"></i>
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Художественная литература</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Категория 2 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-journal-text fs-1 text-primary mb-3"></i>
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Нехудожественная литература</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Категория 3 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-teddybear fs-1 text-primary mb-3"></i> <!-- Можно использовать bi-backpack или bi-balloon -->
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Детская литература</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Категория 4 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-graph-up-arrow fs-1 text-primary mb-3"></i>
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Бизнес литература</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Категория 5 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-book fs-1 text-primary mb-3"></i>
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Учебная литература</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Категория 6 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-journal-text fs-1 text-primary mb-3"></i>
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Книги на иностранном языке</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Категория 7 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-teddybear fs-1 text-primary mb-3"></i> <!-- Можно использовать bi-backpack или bi-balloon -->
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Комиксы, манга, артбуки</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Категория 4 -->
+                                <div class="col">
+                                    <div class="card h-100 text-center p-4 border border-2 shadow-sm category-card bg-white">
+                                        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+                                            <i class="bi bi-graph-up-arrow fs-1 text-primary mb-3"></i>
+                                            <h5 class="card-title fw-bold m-0 fs-6 fs-md-5">Бизнес литература</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    {% endblock %}
+                </main>
+
+                <!-- Футер -->
+                <footer class="bg-light border-top p-3">
+                    <div class="d-flex justify-content-around align-items-center">
+                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none">Контакты:</a></button>
+                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none">Способы доставки:</a></button>
+                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none">Способы оплаты:</a></button>
+                        </div>
+                </footer>
+            </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+        crossorigin="anonymous"></script>
+</body>
 </html>

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Книги жанра {{ selected_genre }} - Книжный магазин{% endblock %}
+
+{% block h1 %}📚 Книги в жанре «{{ selected_genre }}»{% endblock %}
+
+{% block content %}
+    {% for book in books %}
+        {% include 'includes/book_card.html' %}
+    {% else %}
+        <p style="text-align: center; grid-column: 1/-1;">В жанре «{{ selected_genre }}» пока нет книг.</p>
+    {% endfor %}
+{% endblock %}

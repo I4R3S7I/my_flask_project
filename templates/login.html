@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'register.html' %}
 
 {% block title %} Login {% endblock %}
 
@@ -7,12 +7,12 @@
     <form method="POST">
         {{ form.hidden_tag() }}
         <div class="mb-3">
-            {{form.email.label(class="form-label")}}
-            {{form.email(class="form-control")}}
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control") }}
         </div>
         <div class="mb-3">
-            {{form.password.label(class="form-label")}}
-            {{form.password(class="form-control")}}
+            {{ form.password.label(class="form-label") }}
+            {{ form.password(class="form-control") }}
         </div>
         <button type="submit" class="btn btn-primary w-100">Login</button>
     </form>
