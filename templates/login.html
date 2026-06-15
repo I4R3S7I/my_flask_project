@@ -1,9 +1,9 @@
 {% extends 'register.html' %}
 
-{% block title %} Login {% endblock %}
+{% block title %} Вход {% endblock %}
 
 {% block content %}
-    <h2 class="text-center mb-4">Login</h2>
+    <h2 class="text-center mb-4">Вход</h2>
     <form method="POST">
         {{ form.hidden_tag() }}
         <div class="mb-3">
@@ -14,7 +14,7 @@
             {{ form.password.label(class="form-label") }}
             {{ form.password(class="form-control") }}
         </div>
-        <button type="submit" class="btn btn-primary w-100">Login</button>
+        <button type="submit" class="btn btn-primary w-100">Вход</button>
     </form>
-    <p class="text-center mt-3">Don't have an account? <a href="{{ url_for('main.register') }}">Register</a></p>
+    <p class="text-center mt-3">У вас нет аккаунта? <a href="{{ url_for('main.register') }}">Регистрация</a></p>
 {% endblock %}

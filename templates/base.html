@@ -149,10 +149,12 @@
                             {% endif %}
                         </form>
                         {% if current_user.is_authenticated %}
-                        <div class="flex-shrink-0">
-                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none">Заказы:</a></button>
-                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none">Корзина:</a></button>
-                            <button class="btn btn-outline-secondary btn-sm"><a href="{{ url_for('main.logout') }}" class="text-decoration-none">Выход:</a></button>
+                        <div class="flex-shrink-0 d-flex gap-1 align-items-center">
+                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none text-reser">Заказы:</a></button>
+                            <button class="btn btn-outline-secondary btn-sm"><a href="#" class="text-decoration-none text-reset">Корзина:</a></button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                                Выход:
+                            </button>
                         </div>
                         {% else %}
                         <div class="flex-shrink-0">
@@ -160,6 +162,29 @@
                             <button class="btn btn-outline-secondary btn-sm"><a href="{{ url_for('main.register') }}" class="text-decoration-none">Регистрация:</a></button>
                         </div>
                         {% endif %}
+                    </div>
+                    <!-- Модальное окно подтверждения выхода -->
+                    <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="logoutModalLabel">Подтверждение выхода</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Вы уверены, что хотите выйти из учетной записи?
+                                </div>
+                                <div class="modal-footer">
+                                    <!-- Кнопка отмены просто закрывает окно -->
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                                    
+                                    <!-- Форма отправляет безопасный POST-запрос на бэкенд -->
+                                    <form action="{{ url_for('main.logout') }}" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-danger">Выйти</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </header>
 
