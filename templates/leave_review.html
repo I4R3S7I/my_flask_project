@@ -1,0 +1,63 @@
+{% extends 'index.html' %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+{% block title %}Отзыв на книгу - {{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="review-container">
+    
+    <!-- Шапка страницы -->
+    <div class="review-header">
+        <h2 class="review-title">✍️ Написать отзыв</h2>
+        <p class="review-subtitle">Книга: <span>«{{ book.title }}»</span> — {{ book.author }}</p>
+    </div>
+
+    <!-- Системные уведомления (Flash) -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-custom" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Форма отзыва -->
+    <form action="{{ url_for('main.leave_review', book_id=book.id) }}" method="POST" class="review-card">
+        
+        <!-- Интерактивный выбор звезд (Рейтинг) -->
+        <div class="review-group">
+            <label class="review-label">Ваша оценка книги <span class="required"></span></label>
+            <div class="star-rating">
+                <input type="radio" id="star5" name="score" value="5" required /><label for="star5" title="Отлично"></label>
+                <input type="radio" id="star4" name="score" value="4" /><label for="star4" title="Хорошо"></label>
+                <input type="radio" id="star3" name="score" value="3" /><label for="star3" title="Нормально"></label>
+                <input type="radio" id="star2" name="score" value="2" /><label for="star2" title="Плохо"></label>
+                <input type="radio" id="star1" name="score" value="1" /><label for="star1" title="Ужасно"></label>
+            </div>
+        </div>
+
+        <!-- Текстовое поле -->
+        <div class="review-group">
+            <label for="text" class="review-label">Текст отзыва <span class="optional">(необязательно)</span></label>
+            <textarea name="text" id="text" rows="5" class="form-control review-textarea" 
+                    placeholder="Поделитесь вашими впечатлениями о сюжете, стиле автора или качестве издания..."></textarea>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="review-actions">
+            <button type="submit" class="btn btn-submit">Отправить отзыв</button>
+            <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="btn btn-cancel">Отмена</a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

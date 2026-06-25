@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        {% block title %}Интернет-магазин книг{% endblock %}
+    </title>
+    {% block styles %}
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% endblock %}
+</head>
+<body>
+
+    <!-- Синхронизированный боковой каталог на всю высоту -->
+    <aside class="sidebar">
+        <div class="logo"><a href="{{ url_for('main.home') }}" class="btn-secondary">Книжная Лавка</a></div>
+        <nav class="sidebar-nav">
+            <h3>Каталог</h3>
+            <ul>
+                <!-- Художественная литература -->
+                <li>
+                    <div class="custom-dropdown">
+                        <button class="dropdown-toggle" type="button">1. Художественная литература</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if selected_genre == 'Художественная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Художественная литература') }}">1.Художественная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Зарубежная современная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Зарубежная современная литература') }}">Зарубежная современная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Зарубежная классическая литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Зарубежная классическая литература') }}">Зарубежная классическая литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Русская современная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Русская современная литература') }}">Русская современная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Русская классическая литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Русская классическая литература') }}">Русская классическая литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Фантастика, фэнтези' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Фантастика, фэнтези') }}">Фантастика, фэнтези</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Детектив' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Детектив') }}">Детектив</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Любовный роман' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Любовный роман') }}">Любовный роман</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Белорусская литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Белорусская литература') }}">Белорусская литература</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!-- Нехудожественная литература -->
+                <li>
+                    <div class="custom-dropdown">
+                        <button class="dropdown-toggle" type="button">2. Нехудожественная литература</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if selected_genre == 'Нехудожественная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Нехудожественная литература') }}">2.Нехудожественная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Научная и специальная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Научная и специальная литература') }}">Научная и специальная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Научно-популярная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Научно-популярная литература') }}">Научно-популярная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Домашний мир, кулинария' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Домашний мир, кулинария') }}">Домашний мир, кулинария</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Путеводители, карты, ПДД' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Путеводители, карты, ПДД') }}">Путеводители, карты, ПДД</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Иностранные языки' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Иностранные языки') }}">Иностранные языки</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Творчество, саморазвитие' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Творчество, саморазвитие') }}">Творчество, саморазвитие</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'ИТ-литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='ИТ-литература') }}">ИТ-литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Красота, спорт, питание' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Красота, спорт, питание') }}">Красота, спорт, питание</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!-- Детская литература -->
+                <li>
+                    <div class="custom-dropdown">
+                        <button class="dropdown-toggle" type="button">3. Детская литература</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if selected_genre == 'Детская литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Детская литература') }}">3.Детская литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == genre %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Художественная литература') }}">Художественная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Развивающая литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Развивающая литература') }}">Развивающая литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Досуг, творчество' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Досуг, творчество') }}">Досуг, творчество</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Энциклопедии' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Энциклопедии') }}">Энциклопедии</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Интерактивные, игровые книги' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Интерактивные, игровые книги') }}">Интерактивные, игровые книги</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Книги для родителей' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Книги для родителей') }}">Книги для родителей</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!-- Бизнес литература -->
+                <li>
+                    <div class="custom-dropdown">
+                        <button class="dropdown-toggle" type="button">4. Бизнес литература</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if selected_genre == 'Бизнес литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Бизнес литература') }}">4.Бизнес литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Саморазвитие, карьера' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Саморазвитие, карьера') }}">Саморазвитие, карьера</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Менеджмент, управление' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Менеджмент, управление') }}">Менеджмент, управление</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Маркетинг, реклама' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Маркетинг, реклама') }}">Маркетинг, реклама</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Истории успеха' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Истории успеха') }}">Истории успеха</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Предпринимательство' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Предпринимательство') }}">Предпринимательство</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!-- Учебная литература -->
+                <li>
+                    <div class="custom-dropdown">
+                        <button class="dropdown-toggle" type="button">5. Учебная литература</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if selected_genre == 'Учебная литература' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Учебная литература') }}">5.Учебная литература</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Подготовка к экзаменам и ЦТ' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Подготовка к экзаменам и ЦТ') }}">Подготовка к экзаменам и ЦТ</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Рабочие тетради для школьников' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Рабочие тетради для школьников') }}">Рабочие тетради для школьников</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!-- Книги на иностранном языке -->
+                <li>
+                    <div class="custom-dropdown">
+                        <button class="dropdown-toggle" type="button">6. Книги на иностранном языке</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if selected_genre == 'Книги на иностранном языке' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Книги на иностранном языке') }}">6.Книги на иностранном языке</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Английский' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Английский') }}">Английский</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Французский' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Французский') }}">Французский</a></li>
+                            <li><a class="dropdown-item {% if selected_genre == 'Немецкий' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Немецкий') }}">Немецкий</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!-- Комиксы, манга, артбуки -->
+                <li>
+                    <div class="custom-dropdown">
+                        <button class="dropdown-toggle" type="button">7. Комиксы, манга, артбуки</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if selected_genre == 'Комиксы, манга, артбуки' %}active{% endif %}" href="{{ url_for('main.by_genre', genre_name='Комиксы, манга, артбуки') }}">7.Комиксы, манга, артбуки</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Правая часть: Весь остальной контент -->
+    <div class="main-content">
+        
+        <!-- Верхняя навигация -->
+        <header class="navbar">
+
+            <!-- Форма поиска -->
+            <form class="search-form" action="{{ url_for('main.search') }}" method="GET">
+                <input type="text" name="search" value="{{ search_query or '' }}" class="search-input" placeholder="Поиск по названию или автору:" required>
+                <button type="submit" class="search-btn">Найти</button>
+                {% if search_query %}
+                    <a href="{{ url_for('main.home') }}" class="btn btn-outline-secondary btn-lg d-flex align-items-center justify-content-center px-3" title="Сбросить поиск">✖</a>
+                {% endif %}
+            </form>
+
+            <!-- Пользовательские действия -->
+            {% if current_user.is_authenticated %}
+                <div class="auth-buttons">
+                    <a href="{{ url_for('main.view_orders') }}" class="auth-link login-btn">Заказы:</a>
+                    <a href="{{ url_for('main.view_cart') }}" class="auth-link login-btn">Корзина:</a>
+                    
+                    <!-- Кнопка вызова модального окна выхода -->
+                    <button id="logoutBtn" class="auth-link register-btn" aria-label="Выход">Выход:</button>
+                </div>
+            {% else %}
+                <div class="auth-buttons">
+                    <a href="{{ url_for('main.login') }}" class="auth-link login-btn">Вход:</a>
+                    <a href="{{ url_for('main.register') }}" class="auth-link register-btn">Регистрация:</a>
+                </div>
+            {% endif %}
+
+            <!-- Модальное окно подтверждения выхода -->
+            <div id="logoutModal" class="modal-overlay" aria-hidden="true">
+                <div class="modal" role="dialog" aria-modal="true" aria-labelledby="logoutModalLabel">
+                    <div class="modal-header">
+                        <h5 id="logoutModalLabel">Подтверждение выхода</h5>
+                        <button id="closeModal" class="close-btn" aria-label="Закрыть">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        Вы уверены, что хотите выйти из учетной записи?
+                    </div>
+                    <div class="modal-footer">
+                        <!-- Кнопка отмены -->
+                        <button id="cancelBtn" class="btn-secondary">Нет</button>
+                        <!-- Форма для выхода -->
+                        <form action="{{ url_for('main.logout') }}" method="POST" class="inline-form">
+                            <button type="submit" class="btn-danger">Да</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+        {% block content %}
+        <!-- Блок вывода ошибок -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="background-color: #d4edda; color: #155724; padding: 12px; margin-bottom: 20px; border-radius: 4px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <!-- Блок: Топ-3 книги недели -->
+        <section class="top-books-section">
+            <h2 class="section-title">Топ-3 книги недели</h2>
+            <div class="top-books-grid">
+                {% for book in top_books %}                 
+                    <div class="top-card">
+                        <div class="badge">#{{ loop.index }}</div>
+                        <img src="{{ book.cover }}" alt="Обложка книги: {{ book.title }}">
+                        <div class="top-card-info">
+                            <h3>{{ book.title }}</h3>
+                            <p class="author">{{ book.author }}</p>
+                            <p class="price">{{ book.price }}</p>
+                            {% if current_user.is_authenticated %}
+                                <a href="{{ url_for('main.add_to_cart', book_id=book.id) }}" class="btn">В корзину</a>
+                            {% else %}
+                                <p>Войдите или зарегистрируйтесь, чтобы добавить в корзину.</p>
+                            {% endif %}
+                            <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="btn-primary">Подробнее</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Блок: Разделы каталога -->
+        <main class="container">
+            <h2 class="section-title">Разделы каталога</h2>
+            <div class="categories-grid">
+                <!-- Раздел 1 -->
+                <a href="{{ url_for('main.by_genre', genre_name='Художественная литература') }}" class="category-card">
+                    <img src="https://unsplash.com" alt="Художественная литература" class="category-img">
+                    <div class="category-overlay">
+                        <h3>Художественная литература</h3>
+                    </div>
+                </a>
+
+                <!-- Раздел 2 -->
+                <a href="{{ url_for('main.by_genre', genre_name='Нехудожественная литература') }}" class="category-card">
+                    <img src="https://unsplash.com" alt="Нехудожественная литература" class="category-img">
+                    <div class="category-overlay">
+                        <h3>Нехудожественная литература</h3>
+                    </div>
+                </a>
+
+                <!-- Раздел 3 -->
+                <a href="{{ url_for('main.by_genre', genre_name='Детская литература') }}" class="category-card">
+                    <img src="https://unsplash.com" alt="Детская литература" class="category-img">
+                    <div class="category-overlay">
+                        <h3>Детская литература</h3>
+                    </div>
+                </a>
+
+                <!-- Раздел 4 -->
+                <a href="{{ url_for('main.by_genre', genre_name='Бизнес-литература') }}" class="category-card">
+                    <img src="https://unsplash.com" alt="Бизнес-литература" class="category-img">
+                    <div class="category-overlay">
+                        <h3>Бизнес-литература</h3>
+                    </div>
+                </a>
+
+                <!-- Раздел 5 -->
+                <a href="{{ url_for('main.by_genre', genre_name='Учебная литература') }}" class="category-card">
+                    <img src="https://unsplash.com" alt="Учебная литература" class="category-img">
+                    <div class="category-overlay">
+                        <h3>Учебная литература</h3>
+                    </div>
+                </a>
+
+                <!-- Раздел 6 -->
+                <a href="{{ url_for('main.by_genre', genre_name='Книги на иностранном языке') }}" class="category-card">
+                    <img src="https://unsplash.com" alt="Книги на иностранном языке" class="category-img">
+                    <div class="category-overlay">
+                        <h3>Книги на иностранном языке</h3>
+                    </div>
+                </a>
+
+                <!-- Раздел 7 -->
+                <a href="{{ url_for('main.by_genre', genre_name='Комиксы, манга, артбуки') }}" class="category-card">
+                    <img src="https://unsplash.com" alt="Комиксы, манга, артбуки" class="category-img">
+                    <div class="category-overlay">
+                        <h3>Комиксы, манга, артбуки</h3>
+                    </div>
+                </a>
+            </div>
+        </main>
+        {% endblock %}
+
+        <!-- Footer с информационными вкладками -->
+        <footer class="footer">
+            <div class="footer-content">
+                <nav class="footer-nav">
+                    <a href="#" class="footer-link">Контакты</a>
+                    <a href="#" class="footer-link">Способы доставки</a>
+                    <a href="#" class="footer-link">Способы оплаты</a>
+                </nav>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Книжная Лавка. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+</body>
+</html>

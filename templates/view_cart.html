@@ -1,0 +1,97 @@
+{% extends 'index.html' %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+    
+    <h1 style="margin-bottom: 30px;">🛒 Ваша корзина</h1>
+
+    <!-- Блок вывода ошибок -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+        <div style="background-color: #d4edda; color: #155724; padding: 12px; margin-bottom: 20px; border-radius: 4px;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% if not cart_items %}
+        <div style="text-align: center; padding: 50px 0; background: #fdfdfd; border: 1px solid #eee; border-radius: 8px;">
+            <p style="font-size: 1.2rem; color: #666;">В вашей корзине пока пусто.</p>
+            <a href="{{ url_for('main.home') }}" class="back-btn" style="display: inline-block; margin-top: 15px;">↩️ Перейти к покупкам</a>
+        </div>
+    {% else %}
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid #ddd; color: #666; font-size: 0.9rem;">
+                    <th style="padding: 12px 8px;">Книга</th>
+                    <th style="padding: 12px 8px; text-align: center;">Количество</th>
+                    <th style="padding: 12px 8px; text-align: right;">Цена</th>
+                    <th style="padding: 12px 8px; text-align: right;">Итого</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 15px 8px;">
+                        <strong style="display: block; font-size: 1.1rem;">{{ item.book.title }}</strong>
+                        <span style="color: #777; font-size: 0.9rem;">{{ item.book.author }}</span>
+                    </td>
+                    <td style="padding: 15px 8px; text-align: center;">
+                        <div style="display: inline-flex; align-items: center; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; background: #fff;">
+                            <!-- Кнопка Минус -->
+                            <a href="{{ url_for('main.decrease_quantity', item_id=item.id) }}" 
+                            style="padding: 5px 12px; text-decoration: none; color: #333; background: #f5f5f5; font-weight: bold; border-right: 1px solid #ccc;">−</a>
+                            
+                            <!-- Текущее количество -->
+                            <span style="padding: 5px 15px; font-weight: bold; min-width: 30px; display: inline-block;">{{ item.quantity }}</span>
+                            
+                            <!-- Кнопка Плюс -->
+                            <a href="{{ url_for('main.increase_quantity', item_id=item.id) }}" 
+                            style="padding: 5px 12px; text-decoration: none; color: #333; background: #f5f5f5; font-weight: bold; border-left: 1px solid #ccc;">+</a>
+                        </div>
+                    </td>
+
+                    <!-- Дополнительная колонка для удаления (добавьте её перед закрывающим тегом </tr>) -->
+                    <td style="padding: 15px 8px; text-align: right;">
+                        <a href="{{ url_for('main.delete_item', item_id=item.id) }}" 
+                        style="text-decoration: none; color: #e74c3c; font-size: 0.9rem; font-weight: 500;"
+                        onclick="return confirm('Удалить эту книгу из корзины?');">❌ Удалить</a>
+                    </td>
+                    <td style="padding: 15px 8px; text-align: right; color: #444;">
+                        {{ "%.2f"|format(item.book.price) }} ₽
+                    </td>
+                    <td style="padding: 15px 8px; text-align: right; font-weight: bold;">
+                        {{ "%.2f"|format(item.book.price * item.quantity) }} ₽
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Финальный блок стоимости и действий -->
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #eee;">
+            <a href="{{ url_for('main.home') }}" class="back-btn" style="margin: 0;">↩️ Продолжить покупки</a>
+            
+            <div style="text-align: right;">
+                <div style="font-size: 1.1rem; color: #555; margin-bottom: 5px;">Общая сумма:</div>
+                <div style="font-size: 1.6rem; font-weight: bold; color: #27ae60; margin-bottom: 15px;">{{ "%.2f"|format(total_price) }} ₽</div>
+                
+                <!-- Кнопка оформления заказа -->
+                <a href="{{ url_for('main.checkout') }}" class="back-btn" style="background-color: #27ae60; color: white; border-color: #27ae60; padding: 10px 25px;">📦 Оформить заказ</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

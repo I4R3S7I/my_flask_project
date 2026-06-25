@@ -1,0 +1,1141 @@
+/* 1. Глобальные переменные и сброс стилей */
+:root {
+    --primary: #2c3e50;
+    --accent: #e67e22;
+    --text-dark: #333;
+    --bg-light: #f9f9f9;
+    --border-color: #ddd;
+    --sidebar-width: 280px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: #fff;
+    display: flex;
+}
+
+/* 2. Каталог (левая боковая панель) */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--primary);
+    color: white;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.sidebar .logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.sidebar h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #ecf0f1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 6px;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #bdc3c7;
+    display: block;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.sidebar ul li a:hover, 
+.sidebar ul li a.active {
+    background-color: var(--accent);
+    color: white;
+    padding-left: 18px;
+}
+
+/* 3. Основной контент (правая часть) */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4. Панель навигации сверху */
+.navbar {
+    background-color: var(--bg-light);
+    padding: 1rem 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    gap: 30px;
+}
+
+.search-form {
+    display: flex;
+    flex-grow: 1;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--primary);
+}
+
+.search-btn {
+    padding: 10px 25px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #34495e;
+}
+
+/* Кнопки авторизации */
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.auth-link {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.login-btn {
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.login-btn:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.register-btn {
+    background-color: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+}
+
+.register-btn:hover {
+    background-color: #d35400;
+}
+
+/* 5. БЛОК: ТОП-3 Книги недели */
+.top-books-section {
+    background-color: #f0f4f8;
+    padding: 40px 3%;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary);
+}
+
+.top-books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Горизонтальные карточки книг */
+.top-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    position: relative;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.top-card .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--accent);
+    color: white;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    z-index: 10;
+}
+
+.top-card img {
+    width: 110px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.top-card-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.top-card-info .author {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.top-card-info .price {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background-color: #d35400;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.category-card {
+    position: relative;
+    height: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.category-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.category-overlay h3 {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    line-height: 1.3;
+}
+
+/* Эффект увеличения обложки при наведении */
+.category-card:hover .category-img {
+    transform: scale(1.08);
+}
+
+/* 7. Footer */
+.footer {
+    background-color: var(--primary);
+    color: white;
+    padding: 30px 3%;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    font-size: 0.9rem;
+    color: #95a5a6;
+}
+
+/* 8. Адаптивность под мобильные устройства */
+@media (max-width: 992px) {
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-form {
+        max-width: 100%;
+    }
+    .auth-buttons {
+        justify-content: center;
+        margin-top: 10px;
+    }
+    .footer-nav {
+        gap: 20px;
+    }
+}
+.custom-dropdown {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.dropdown-toggle {
+    padding: 10px 20px;
+    border: 1px solid #0d6efd;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    text-align: left;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 100%;
+    background-color: #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-menu li {
+    border-bottom: 1px solid #ddd;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 8px 16px;
+    color: #212529;
+    text-decoration: none;
+}
+
+.dropdown-menu li a:hover,
+.dropdown-menu li a.active {
+    background-color: #e9ecef;
+}
+/* Стиль для модального окна */
+.modal-overlay {
+    display: none; /* по умолчанию скрыто */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Показывать модальное окно как flex при активации */
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: #fff;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    padding: 20px;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-secondary {
+    padding: 8px 16px;
+    background-color: #6c757d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-danger {
+    padding: 8px 16px;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Общие стили */
+body.bg-light {
+    background-color: #f8f9fa;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+/* Заголовок и автор */
+.card-title {
+    margin: 0 0 8px 0;
+}
+
+/* Карточка книги */
+.book-card {
+    display: flex;
+    flex-direction: row;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    overflow: hidden; 
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;         
+    box-sizing: border-box; 
+    height: auto;           
+}
+
+.book-card-info {
+    flex-grow: 1;      
+}
+
+.book-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Обложка */
+.cover-container {
+    flex: 0 0 150px;
+    padding: 10px;
+}
+
+.book-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Контент */
+.content-container {
+    flex: 1;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.title-link {
+    text-decoration: none;
+    color: #222;
+}
+.title-link:hover {
+    text-decoration: underline;
+}
+
+/* Автор */
+.author {
+    margin: 0 0 8px 0;
+    color: #555;
+    font-size: 0.95em;
+}
+
+/* Метаданные */
+.metadata {
+    margin: 0 0 4px 0;
+    font-size: 0.9em;
+    color: #666;
+}
+.genre-link {
+    text-decoration: none;
+    color: #007bff;
+}
+.genre-link:hover {
+    text-decoration: underline;
+}
+
+.description {
+    margin: 10px 0;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    color: #6c757d;
+    white-space: pre-line;
+}
+
+/* Нижняя секция с ценой и кнопкой */
+.bottom-section {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* Кнопка */
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+.btn-primary:hover {
+    background-color: #0069d9;
+}
+
+/* Основные стили контейнера */
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+    width: 100%;   
+    box-sizing: border-box; 
+    max-width: none;        
+    max-height: 1000px;
+    margin: 0px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+/* Область для содержимого */
+.row {
+    display: flex;
+    flex-direction: column;
+}
+
+/* На больших экранах — две колонки */
+@media (min-width: 768px) {
+    .row {
+        flex-direction: row;
+    }
+}
+
+/* Левая колонка - обложка */
+.cover {
+    flex: 1 1 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.cover img {
+    max-height: 450px;
+    width: auto;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Правая колонка - характеристики */
+.details {
+    flex: 2 1 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+h4 {
+    font-style: italic;
+    color: #6c757d;
+    margin-bottom: 16px;
+}
+
+/* Граница и разделитель */
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 16px 0;
+}
+
+/* Рейтинг и цена */
+.rating-price {
+    margin-bottom: 16px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #0d6efd;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 1em;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 2em;
+    font-weight: bold;
+    color: #28a745;
+    margin: 8px 0;
+}
+
+/* Таблица характеристик */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+th {
+    width: 30%;
+    text-align: left;
+    padding: 8px;
+    vertical-align: top;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+}
+
+td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Кнопка назад */
+.back-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+    background-color: #5a6268;
+}
+
+
+
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+
+.form-group input { width: 300px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+
+.required::after { content: " *"; color: red; }
+
+.flash-messages { color: red; margin-bottom: 20px; }
+
+
+/* Контейнер страницы */
+.review-container {
+    max-width: 580px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Заголовки */
+.review-header {
+    margin-bottom: 30px;
+}
+.review-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+.review-subtitle {
+    font-size: 1.05rem;
+    color: #6c757d;
+}
+.review-subtitle span {
+    color: #212529;
+    font-weight: 600;
+}
+
+/* Карточка формы */
+.review-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #eef2f5;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.review-group {
+    margin-bottom: 25px;
+}
+
+.review-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 10px;
+}
+
+.review-label .required { color: #dc3545; }
+.review-label .optional { color: #adb5bd; font-weight: 400; font-size: 0.85rem; }
+
+/* Кастомное текстовое поле */
+.review-textarea {
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.review-textarea:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+}
+
+/* Звездный рейтинг (CSS-only) */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+.star-rating input { display: none; }
+.star-rating label {
+    font-size: 2rem;
+    color: #e9ecef;
+    cursor: pointer;
+    transition: color 0.1s ease-in-out;
+}
+.star-rating label:before { content: "\2605"; } /* Символ заполненной звезды */
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label { color: #ffc107; }
+
+/* Кнопки управления */
+.review-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+.btn-submit {
+    background-color: #198754;
+    color: white;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.btn-submit:hover { background-color: #157347; color: white; }
+.btn-cancel {
+    background-color: #f8f9fa;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.btn-cancel:hover { background-color: #e9ecef; color: #212529; }
+
+/* Кастомные уведомления */
+.alert-custom {
+    background-color: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    color: #2e7d32;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+/* Главный контейнер */
+.orders-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.orders-page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+}
+
+/* Карточка заказа */
+.order-card-wrapper {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #eef2f5;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+/* Шапка карточки */
+.order-card-header {
+    background: #fafbfc;
+    padding: 20px 25px;
+    border-bottom: 1px solid #eef2f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.order-number-label {
+    color: #8c98a5;
+    font-size: 0.95rem;
+    margin-right: 4px;
+}
+
+.order-number-value {
+    color: #1a1a1a;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.order-date {
+    color: #8c98a5;
+    font-size: 0.9rem;
+    margin-left: 12px;
+}
+
+/* Минималистичные статусы (iOS-style) */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+.status-pending { background-color: #fff8e1; color: #b78103; }
+.status-paid { background-color: #e3f2fd; color: #0d47a1; }
+.status-shipped { background-color: #e8f5e9; color: #1b5e20; }
+.status-delivered { background-color: #e8f5e9; color: #1b5e20; }
+.status-cancelled { background-color: #ffebee; color: #c62828; }
+
+/* Тело карточки заказа */
+.order-card-body {
+    padding: 25px;
+}
+
+.section-micro-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9fa9b4;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Разделительная линия между блоками на десктопах */
+@media (min-width: 768px) {
+    .order-items-section {
+        border-right: 1px solid #eef2f5;
+        padding-right: 30px;
+    }
+    .order-summary-section {
+        padding-left: 15px;
+    }
+}
+
+/* Список книг (вместо тяжелой таблицы) */
+.order-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.order-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed #f1f3f5;
+    gap: 15px;
+}
+
+.order-item-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.item-info {
+    flex-grow: 1;
+}
+
+.item-title {
+    font-weight: 600;
+    color: #212529;
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.item-author {
+    color: #8c98a5;
+    font-size: 0.85rem;
+}
+
+.item-quantity {
+    color: #495057;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.item-price {
+    font-weight: 600;
+    color: #212529;
+    font-size: 1rem;
+    text-align: right;
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+/* Правый блок: Адрес и Итого */
+.order-summary-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.delivery-address-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.delivery-address-list li {
+    font-size: 0.95rem;
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.delivery-address-list li span {
+    color: #8c98a5;
+    font-weight: 500;
+    margin-right: 4px;
+}
+
+/* Блок итоговой стоимости */
+.order-total-block {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eef2f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.total-label {
+    color: #8c98a5;
+    font-size: 0.95rem;
+}
+
+.total-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+/* Пустая страница (Empty State) */
+.orders-empty-state {
+    text-align: center;
+    background: #ffffff;
+    padding: 60px 40px;
+    border-radius: 16px;
+    border: 1px solid #eef2f5;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+}
+
+.empty-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.empty-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 8px;
+}
+
+.empty-text {
+    color: #8c98a5;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+.btn-browse {
+    display: inline-block;
+    background-color: #0d6efd;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.btn-browse:hover {
+    background-color: #0b5ed7;
+    color: #ffffff;
+}
+
+/* Стили для интеграции кастомных элементов формы */
+.delivery-option-group { margin-bottom: 25px; }
+
+.delivery-title { font-size: 0.95rem; font-weight: bold; color: #333; margin-bottom: 10px; display: block; }
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+
+.form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+
+.required::after { content: " *"; color: red; }

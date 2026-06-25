@@ -1,61 +1,130 @@
-{% extends 'base.html' %}
+{% extends 'index.html' %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
 {% block title %}{{ book.title }} — {{ book.author }}{% endblock %}
 
-{% block h1 %}📖 Описание книги{% endblock %}
 
 {% block content %}
-<div class="container my-4" style="grid-column: 1 / -1;">
-    <div class="row bg-white p-4 rounded shadow-sm border">
-        
-        <!-- Левая колонка: Обложка -->
-        <div class="col-md-4 text-center mb-3">
-            <img src="{{ book.cover }}" alt="Обложка книги: {{ book.title }}" class="img-fluid rounded border shadow-sm" style="max-height: 450px; object-fit: cover;">
-        </div>
-        
-        <!-- Правая колонка: Все характеристики книги -->
-        <div class="col-md-8">
-            <h2 class="fw-bold mb-2">{{ book.title }}</h2>
-            <h4 class="text-muted italic mb-4">{{ book.author }}</h4>
-            
-            <hr>
-            
-            <div class="mb-3 fs-5">
-                <span class="badge bg-primary text-wrap mb-2">⭐ Рейтинг: {{ book.rating or '0.0' }} / 5</span>
-                <div class="text-success fw-bold fs-3 my-2">{{ book.price }} ₽</div>
-            </div>
 
-            <table class="table table-striped my-4">
+<!-- Блок вывода ошибок -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background-color: #d4edda; color: #155724; padding: 12px; margin-bottom: 20px; border-radius: 4px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<h1>📖 Описание книги</h1>
+<div class="container">
+    <div class="row">
+
+        <!-- Левая колонка: Обложка -->
+        <div class="cover">
+            <img src="{{ book.cover }}" alt="Обложка книги: {{ book.title }}">
+        </div>
+
+        <!-- Правая колонка: Все характеристики книги -->
+        <div class="details">
+            <table>
                 <tbody>
-                    <tr>
-                        <th scope="row" style="width: 30%;">Жанр</th>
-                        <td>
-                            {% if book.genre %}
-                                <a href="{{ url_for('main.by_genre', genre_name=book.genre) }}" class="text-decoration-none">{{ book.genre }}</a>
-                            {% else %}
-                                Не указан
-                            {% endif %}
-                        </td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Год издания</th>
-                        <td>{{ book.year or '—' }}</td>
-                    </tr>
+                <tr>
+                    <th>Название:</th>
+                    <td>{{ book.title }}</td>
+                </tr>
+                <tr>
+                    <th>Автор:</th>
+                    <td>{{ book.author }}</td>
+                </tr>
+                <tr>
+                    <th>Жанр</th>
+                    <td>
+                    {% if book.genre %}
+                        <a href="{{ url_for('main.by_genre', genre_name=book.genre) }}" class="text-decoration-none">{{ book.genre }}</a>
+                    {% else %}
+                        Не указан
+                    {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>Год издания</th>
+                    <td>{{ book.year or '—' }}</td>
+                </tr>
+                <tr>
+                    <th>Рейтинг:</th>
+                    <td>{{ book.rating or '0.0' }} / 5</td>
+                </tr>
+                <tr>
+                    <th>Цена:</th>
+                    <td>{{ book.price }} ₽</td>
+                </tr>
+                <tr>
+                    <th>Описание:</th>
+                    <td>{{ book.description or 'Описание для этой книги временно отсутствует.' }}</td>
+                </tr>
                 </tbody>
             </table>
 
-            <h5 class="fw-bold mt-4">Аннотация / Описание:</h5>
-            <p class="text-secondary lead" style="white-space: pre-line; font-size: 16px;">
-                {{ book.description or 'Описание для этой книги временно отсутствует.' }}
-            </p>
-            
-            <!-- Кнопка Назад -->
-            <div class="mt-4">
-                <a href="{{ url_for('main.home') }}" class="btn btn-secondary">
-                    ↩️ Вернуться на главную
-                </a>
+            <!-- БЛОК КНОПОК В ОДИН РЯД -->
+            <div class="mt-4 d-flex flex-wrap gap-2 align-items-center">
+                <!-- Кнопка Назад (доступна всем) -->
+                <a href="{{ url_for('main.home') }}" class="back-btn btn btn-outline-secondary">↩️ Вернуться на главную</a>
+
+                <!-- Проверка авторизации пользователя -->
+                {% if current_user.is_authenticated %}
+                    <!-- Кнопка Добавить в корзину -->
+                    <a href="{{ url_for('main.add_to_cart', book_id=book.id) }}" class="btn btn-primary">🛒 Добавить в корзину</a>
+                    <!-- Кнопка Оставить отзыв -->
+                    <a href="{{ url_for('main.leave_review', book_id=book.id) }}" class="btn btn-success">✍️ Оставить отзыв</a>
+                {% else %}
+                    <p>Войдите или зарегистрируйтесь, чтобы добавить в корзину и оставить отзыв.</p>
+                {% endif %}
+            </div>
+            <!-- БЛОК ОТЗЫВОВ -->
+            <div class="reviews-section" style="margin-top: 50px; border-top: 2px solid #eee; padding-top: 30px;">
+                <h3 style="margin-bottom: 25px;">💬 Отзывы читателей ({{ book.reviews|length }})</h3>
+
+                {% if not book.reviews %}
+                    <p style="color: #666; font-style: italic; background: #fafafa; padding: 20px; border-radius: 6px; text-align: center;">
+                        На эту книгу пока нет отзывов. Станьте первым, кто оставит свое мнение!
+                    </p>
+                {% else %}
+                    <div class="reviews-list">
+                        {% for review in book.reviews|sort(attribute='created_at', reverse=true) %}
+                            <div class="review-item" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                
+                                <!-- Шапка отзыва: Имя и Дата -->
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <div>
+                                        <strong style="font-size: 1.1rem; color: #2c3e50;">{{ review.user.name }}</strong>
+                                        <span style="margin-left: 10px;">
+                                            {% for i in range(review.score) %}⭐{% endfor %}
+                                        </span>
+                                    </div>
+                                    <span style="color: #999; font-size: 0.85rem;">
+                                        {{ review.created_at.strftime('%d.%m.%Y %H:%M') }}
+                                    </span>
+                                </div>
+
+                                <!-- Текст отзыва -->
+                                <div style="color: #444; line-height: 1.6; white-space: pre-line;">
+                                    {{ review.text or '<em style="color: #999;">Пользователь оставил только оценку без текста.</em>' }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
         </div>
-
     </div>
 </div>
+
 {% endblock %}

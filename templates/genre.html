@@ -1,13 +1,31 @@
-{% extends 'base.html' %}
+{% extends 'index.html' %}
 
-{% block title %}Книги жанра {{ selected_genre }} - Книжный магазин{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
 
-{% block h1 %}📚 Книги в жанре «{{ selected_genre }}»{% endblock %}
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+{% block title %}Книги жанра {{ selected_genre }}{% endblock %}
+
+<h1>📚 Книги в жанре «{{ selected_genre }}»</h1>
 
 {% block content %}
-    {% for book in books %}
-        {% include 'includes/book_card.html' %}
-    {% else %}
-        <p style="text-align: center; grid-column: 1/-1;">В жанре «{{ selected_genre }}» пока нет книг.</p>
-    {% endfor %}
+<!-- Блок вывода ошибок -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background-color: #d4edda; color: #155724; padding: 12px; margin-bottom: 20px; border-radius: 4px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+{% for book in books %}
+    {% include 'includes/book_card.html' %}
+{% else %}
+    <p>В жанре «{{ selected_genre }}» пока нет книг.</p>
+{% endfor %}
 {% endblock %}

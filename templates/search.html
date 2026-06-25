@@ -1,13 +1,25 @@
-{% extends 'base.html' %}
+{% extends 'index.html' %}
 
-{% block title %}Книги жанра {{ selected_genre }} - Книжный магазин{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
 
-{% block h1 %}📚 Книги в жанре «{{ selected_genre }}»{% endblock %}
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+{% block title %}Результаты поиска по запросу: "{{ search_query }}"{% endblock %}
+
 
 {% block content %}
-    {% for book in books %}
-        {% include 'includes/book_card.html' %}
-    {% else %}
-        <p style="text-align: center; grid-column: 1/-1;">В жанре «{{ selected_genre }}» пока нет книг.</p>
+<h2>Результаты поиска по запросу:  "{{ search_query }}"</h2>
+{% if searched_books %}
+    <ul>
+    {% for book in searched_books %}
+        <li>{% include 'includes/book_card.html' %}</li>
     {% endfor %}
+    </ul>
+{% else %}
+    <p>Книги не найдены.</p>
+{% endif %}
 {% endblock %}

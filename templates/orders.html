@@ -1,0 +1,103 @@
+{% extends 'index.html' %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+{% block title %}Заказы{% endblock %}
+
+{% block content %}
+<div class="orders-container">
+    <h1 class="orders-page-title">📦 Мои заказы</h1>
+
+    {% if not orders %}
+        <!-- Состояние пустой истории заказов -->
+        <div class="orders-empty-state">
+            <div class="empty-icon">📭</div>
+            <h4 class="empty-title">У вас пока нет заказов</h4>
+            <p class="empty-text">Перейдите в каталог, чтобы выбрать свои первые книги.</p>
+            <a href="{{ url_for('main.home') }}" class="btn-browse">Перейти в каталог</a>
+        </div>
+    {% else %}
+        {% for order in orders %}
+            <div class="order-card-wrapper">
+                
+                <!-- Шапка карточки заказа -->
+                <div class="order-card-header">
+                    <div class="order-meta">
+                        <span class="order-number-label">Заказ</span>
+                        <strong class="order-number-value">#{{ order.id }}</strong>
+                        <span class="order-date">от {{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+                    </div>
+                    <div class="order-status-box">
+                        <!-- Минималистичные кастомные статусы -->
+                        {% if order.status == 'pending' %}
+                            <span class="status-badge status-pending">Ожидает оплаты</span>
+                        {% elif order.status == 'paid' %}
+                            <span class="status-badge status-paid">Оплачен</span>
+                        {% elif order.status == 'shipped' %}
+                            <span class="status-badge status-shipped">Доставляется</span>
+                        {% elif order.status == 'delivered' %}
+                            <span class="status-badge status-delivered">Доставлен</span>
+                        {% else %}
+                            <span class="status-badge status-cancelled">Отменен</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Содержимое заказа -->
+                <div class="order-card-body">
+                    <div class="row g-4">
+                        
+                        <!-- Список товаров (Книги) -->
+                        <div class="col-md-8 order-items-section">
+                            <h2 class="section-micro-title">Книги в заказе</h2>
+                            
+                            <div class="order-items-list">
+                                {% set total_order_price = namespace(value=0) %}
+                                {% for item in order.items %}
+                                    {% set item_total = item.price * item.quantity %}
+                                    {% set total_order_price.value = total_order_price.value + item_total %}
+                                    
+                                    <div class="order-item-row">
+                                        <div class="item-info">
+                                            <div class="item-title">{{ item.book.title }}</div>
+                                            <div class="item-author">{{ item.book.author }}</div>
+                                        </div>
+                                        <div class="item-quantity">{{ item.quantity }} шт.</div>
+                                        <div class="item-price">{{ "{:,.2f}".format(item.price) }} ₽</div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Информация о доставке и стоимости -->
+                        <div class="col-md-4 order-summary-section">
+                            <div class="delivery-details">
+                                <h2 class="section-micro-title">Адрес доставки</h2>
+                                <ul class="delivery-address-list">
+                                    <li><span>Город:</span> {{ order.city }}</li>
+                                    <li><span>Улица:</span> {{ order.street }}</li>
+                                    <li><span>Дом:</span> {{ order.house_number }}</li>
+                                    <li><span>Квартира:</span> {% if order.apartment %}{{ order.apartment }}{% else %}не указана{% endif %}</li>
+                                    <li><span>Индекс:</span> {{ order.zip_code }}</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="order-total-block">
+                                <span class="total-label">Итого к оплате:</span>
+                                <span class="total-amount">{{ "{:,.2f}".format(total_order_price.value) }} ₽</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

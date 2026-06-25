@@ -1,0 +1,124 @@
+{% extends 'index.html' %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 700px; margin: 40px auto; padding: 0 20px;">
+
+    <h2 class="mb-4">📋 Оформление заказа</h2>
+
+    <!-- Блок вывода ошибок -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div style="background-color: #f8d7da; color: #721c24; padding: 12px; margin-bottom: 20px; border-radius: 4px; border: 1px solid #f5c6cb;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <!-- Состав заказа -->
+    <div class="bg-white p-4 rounded shadow-sm border mb-4">
+        <h5 class="mb-3 fw-bold">Состав заказа:</h5>
+        <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+            {% for item in cart_items %}
+                <li style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <span>{{ item.book.title }} <small style="color:#777;">x {{ item.quantity }}</small></span>
+                    <span class="fw-bold">{{ "%.2f"|format(item.book.price * item.quantity) }} ₽</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <div style="text-align: right; font-size: 1.2rem;">
+            Итого к оплате: <strong style="color: #27ae60;">{{ "%.2f"|format(total_price) }} ₽</strong>
+        </div>
+    </div>
+
+    <!-- Форма ввода данных -->
+    <form action="{{ url_for('main.checkout') }}" method="POST" class="bg-white p-4 rounded shadow-sm border">
+        
+        <!-- Переключатель способов доставки -->
+        <div class="delivery-option-group">
+            <span class="delivery-title">Способ получения заказа:</span>
+            <div class="d-flex gap-4 mt-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="delivery_method" id="method-pickup" value="pickup" checked>
+                    <label class="form-check-label fw-semibold" for="method-pickup" style="cursor: pointer;">
+                        🏪 Самовывоз (бесплатно)
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="delivery_method" id="method-courier" value="courier">
+                    <label class="form-check-label fw-semibold" for="method-courier" style="cursor: pointer;">
+                        🚗 До двери (курьер)
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок выбора пункта самовывоза -->
+        <div id="pickup-block" style="border-top: 1px solid #eee; padding-top: 20px; margin-bottom: 20px;">
+            <div class="form-group">
+                <label for="pickup_point" class="required">Выберите пункт выдачи:</label>
+                <select name="pickup_point" id="pickup_point" style="padding: 10px;">
+                    <option value="1">📍 Пункт выдачи №1 (ул. Ленина, 12)</option>
+                    <option value="2">📍 Пункт выдачи №2 (пр. Независимости, 45)</option>
+                    <option value="3">📍 Пункт выдачи №3 (ул. Пушкина, 8)</option>
+                    <option value="4">📍 Пункт выдачи №4 (ул. Кирова, 23)</option>
+                    <option value="5">📍 Пункт выдачи №5 (ул. Советская, 102)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Блок адреса доставки (скрыт по умолчанию) -->
+        <div id="address-block" style="display: none; border-top: 1px solid #eee; padding-top: 20px;">
+            <h5 class="mb-3 text-muted" style="font-size: 1.1rem; font-weight: bold;">Адрес доставки до двери</h5>
+            
+            <div class="form-group">
+                <label for="city" id="label-city">Город:</label>
+                <input type="text" id="city" name="city" placeholder="Например, Минск">
+            </div>
+
+            <div class="form-group">
+                <label for="street" id="label-street">Улица:</label>
+                <input type="text" id="street" name="street" placeholder="Например, Ленина">
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="house_number" id="label-house">Дом:</label>
+                        <input type="text" id="house_number" name="house_number" placeholder="Например, 45">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="apartment">Квартира / Офис (необязательно):</label>
+                        <input type="text" id="apartment" name="apartment" placeholder="Например, 112">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label for="zip_code" id="label-zip">Почтовый индекс:</label>
+                <input type="text" id="zip_code" name="zip_code" placeholder="Например, 220000">
+            </div>
+        </div>
+
+        <!-- Кнопки управления -->
+        <div class="d-flex gap-2 border-top pt-3">
+            <button type="submit" class="btn btn-success px-4" style="background-color: #27ae60; border-color: #27ae60;">Подтвердить заказ</button>
+            <a href="{{ url_for('main.view_cart') }}" class="btn btn-outline-secondary">Вернуться в корзину</a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

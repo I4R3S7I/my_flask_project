@@ -1,0 +1,32 @@
+{% extends 'index.html' %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
+
+{% block title %}Заказ успешно оформлен{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 60px auto; padding: 0 20px; text-align: center;">
+    
+    <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+    <h2 style="color: #27ae60; margin-bottom: 15px;">Заказ успешно оформлен!</h2>
+    <p style="font-size: 1.1rem; color: #555; margin-bottom: 30px;">
+        Вашему заказу присвоен номер <strong>#{{ order_id }}</strong>. <br>
+        Наш менеджер свяжется с вами в ближайшее время для подтверждения доставки.
+    </p>
+
+    <div class="d-flex justify-content-center gap-2">
+        <!-- Ссылка на созданную нами в самом начале страницу истории заказов -->
+        <a href="{{ url_for('main.view_orders') }}" class="btn btn-primary">📦 Мои заказы</a>
+        <a href="{{ url_for('main.home') }}" class="btn btn-outline-secondary">На главную</a>
+    </div>
+
+</div>
+{% endblock %}
+
+

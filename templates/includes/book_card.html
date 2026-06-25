@@ -1,58 +1,36 @@
-<style>
-    .book-card {
-    transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .book-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .book-cover {
-    height: 220px;
-    object-fit: cover;
-    border-radius: 4px;
-    }
-    .desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 3; /* показывает только 3 строки */
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    }
-</style>
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
 
-<body class="bg-light py-4">
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
 
 <div class="container">
-    <!-- Карточка книги -->
-    <div class="card mb-4 shadow-sm book-card">
-        <div class="row g-0">
+    <!-- Карточка -->
+    <div class="book-card">
         <!-- Обложка -->
-            <div class="col-md-4">
-                <a href="{{ url_for('main.book_detail', book_id=book.id) }}">
-                <img src="{{ book.cover }}" alt="Обложка книги {{ book.title }}" class="img-fluid rounded m-3"/>
-                </a>
-            </div>
-            <!-- Контент -->
-            <div class="col-md-8 d-flex flex-column">
-                <div class="card-body d-flex flex-column">
-                    <!-- Название -->
-                    <h5 class="card-title mb-2">
-                        <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="text-decoration-none text-dark">{{ book.title }}</a>
-                    </h5>
-                    <!-- Автор -->
-                    <p class="card-text mb-2 text-muted">{{ book.author }}</p>
-                    <!-- Метаданные -->
-                    <p class="mb-1"><strong>Жанр:</strong> <a href="{{ url_for('main.by_genre', genre_name=book.genre) }}" class="text-decoration-none">{{ book.genre }}</a></p>
-                    <p class="mb-1"><strong>Год:</strong> {{ book.year or '—' }}</p>
-                    <p class="mb-2"><strong>Рейтинг:</strong>⭐ {{ book.rating or '0.0' }}</p>
-                    <!-- Описание -->
-                    <p class="card-text desc mb-3">{{ book.description }}</p>
-                    <!-- Цена и кнопка -->
-                    <div class="mt-auto d-flex justify-content-between align-items-center">
-                        <div class="h4 mb-0">{{ book.price }} ₽</div>
-                        <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="btn btn-primary btn-sm">Подробнее</a>
-                    </div>
-                </div>
+        <div class="cover-container">
+            <a href="{{ url_for('main.book_detail', book_id=book.id) }}">
+                <img src="{{ book.cover }}" alt="Обложка книги {{ book.title }}" class="book-cover"/>
+            </a>
+        </div>
+        <!-- Контент -->
+        <div class="content-container">
+            <h5 class="card-title">
+                <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="title-link">{{ book.title }}</a>
+            </h5>
+            <p class="author">{{ book.author }}</p>
+            <p class="metadata"><strong>Жанр:</strong> <a href="{{ url_for('main.by_genre', genre_name=book.genre) }}" class="genre-link">{{ book.genre }}</a></p>
+            <p class="metadata"><strong>Год:</strong> {{ book.year or '—' }}</p>
+            <p class="metadata"><strong>Рейтинг:</strong>⭐ {{ book.rating or '0.0' }}</p>
+            <p class="description">{{ book.description }}</p>
+            <!-- Нижний блок -->
+            <div class="bottom-section">
+                <div class="price">{{ book.price }} ₽</div>
+                <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="btn-primary">Подробнее</a>
+                <!-- Кнопка Добавить в корзину -->
+                <a href="{{ url_for('main.add_to_cart', book_id=book.id, next=request.path) }}" class="btn btn-primary">🛒 Добавить в корзину</a>
             </div>
         </div>
     </div>
